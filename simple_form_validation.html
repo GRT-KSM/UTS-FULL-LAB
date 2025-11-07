@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Kontak - Toko Komputer Sejahtera</title>
+  <!-- Tambahkan Google Fonts untuk font modern -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Tambahkan Font Awesome untuk ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      padding: 30px;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h2 {
+      text-align: center;
+      color: #fff;
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 20px;
+    }
+
+    .form-container {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #125d8a;
+      font-size: 1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 15px 15px 15px 45px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: 'Poppins', sans-serif;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      background: #f9f9f9;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+      background: #fff;
+    }
+
+    .form-group i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #125d8a;
+      font-size: 18px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .error {
+      color: #e74c3c;
+      font-size: 14px;
+      margin-top: 5px;
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .success {
+      color: #27ae60;
+      font-weight: 600;
+      text-align: center;
+      font-size: 16px;
+      margin-top: 20px;
+      animation: bounceIn 0.5s ease;
+    }
+
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.3); }
+      50% { opacity: 1; transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    button {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      align-self: center;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .testimonial {
+      text-align: center;
+      margin-top: 30px;
+      font-style: italic;
+      color: #555;
+    }
+
+    .testimonial blockquote {
+      margin: 0;
+      padding: 10px;
+      background: #f0f8ff;
+      border-left: 5px solid #667eea;
+      border-radius: 5px;
+    }
+
+    /* Responsivitas */
+    @media (max-width: 768px) {
+      .form-container {
+        padding: 20px;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      input, textarea {
+        padding-left: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2><i class="fas fa-envelope"></i> Hubungi Kami - Mari Kita Terhubung!</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 20px;">Ada pertanyaan? Ingin konsultasi produk? Kirim pesan Anda dan kami akan segera merespons dengan solusi terbaik!</p>
+
+    <form id="contactForm" onsubmit="return validateForm()">
+      <div class="form-group">
+        <label for="nama"><i class="fas fa-user"></i> Nama Lengkap:</label>
+        <input type="text" id="nama" name="nama" placeholder="Ceritakan nama Anda yang keren!">
+        <span id="namaError" class="error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+        <input type="email" id="email" name="email" placeholder="Email aktif Anda untuk komunikasi cepat">
+        <span id="emailError" class="error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="pesan"><i class="fas fa-comment"></i> Pesan:</label>
+        <textarea id="pesan" name="pesan" placeholder="Bagikan ide, pertanyaan, atau saran Anda. Kami senang mendengarnya!"></textarea>
+      </div>
+
+      <button type="submit"><i class="fas fa-paper-plane"></i> Kirim Pesan Saya</button>
+
+      <p id="successMsg" class="success"></p>
+    </form>
+
+    <div class="testimonial">
+      <blockquote>"Saya sangat terbantu dengan layanan konsultasi mereka. Respons cepat dan solusi tepat sasaran!" - <strong>Alex, Pelanggan Setia</strong></blockquote>
+    </div>
+  </div>
+
+  <script>
+    function validateForm() {
+      // Ambil elemen input
+      let nama = document.getElementById("nama").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let pesan = document.getElementById("pesan").value.trim();
+      let namaError = document.getElementById("namaError");
+      let emailError = document.getElementById("emailError");
+      let successMsg = document.getElementById("successMsg");
+
+      // Reset pesan error dan sukses
+      namaError.textContent = "";
+      emailError.textContent = "";
+      successMsg.textContent = "";
+
+      let valid = true;
+
+      // Validasi Nama dengan pesan yang menarik
+      if (nama === "") {
+        namaError.textContent = "Hei, jangan lupa isi nama Anda agar kami bisa menyapa dengan hangat!";
+        valid = false;
+      } else if (nama.length < 2) {
+        namaError.textContent = "Nama terlalu pendek? Pastikan minimal 2 karakter ya!";
+        valid = false;
+      }
+
+      // Validasi Email dengan pesan yang menarik
+      if (email === "") {
+        emailError.textContent = "Email penting untuk kami kirim balasan. Masukkan email valid Anda!";
+        valid = false;
+      } else if (!email.includes("@") || !email.includes(".")) {
+        emailError.textContent = "Format emailnya salah nih. Pastikan ada '@' dan '.' ya!";
+        valid = false;
+      }
+
+      // Validasi Pesan (tambahan untuk lebih lengkap)
+      if (pesan === "") {
+        // Tambahkan error untuk pesan jika diperlukan, tapi biarkan opsional untuk sekarang
+      }
+
+      // Jika semua valid
+      if (valid) {
+        successMsg.textContent = "Wow! Pesan Anda telah terkirim. Terima kasih atas minatnya – kami akan segera menghubungi Anda!";
+        document.getElementById("contactForm").reset();
+        // Tambahkan animasi sukses atau efek lainnya
+        setTimeout(() => {
+          successMsg.style.animation = "bounceIn 0.5s ease";
+        }, 100);
+      }
+
+      return false; // Mencegah form dikirim (karena ini contoh)
+    }
+  </script>
+
+</body>
+</html>

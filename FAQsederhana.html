@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ Sederhana - Toko Komputer Sejahtera</title>
+  <!-- Tambahkan Google Fonts untuk font modern -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Tambahkan Font Awesome untuk ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      padding: 20px;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    h2 {
+      text-align: center;
+      color: #fff;
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 40px;
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Kotak FAQ dengan efek modern */
+    .faq {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      margin: 15px 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .faq:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .pertanyaan {
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 15px 15px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+
+    .pertanyaan:hover {
+      background: linear-gradient(45deg, #f5576c 0%, #f093fb 100%);
+    }
+
+    .pertanyaan i {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .pertanyaan.aktif i {
+      transform: rotate(180deg);
+    }
+
+    .jawaban {
+      display: none;
+      padding: 20px;
+      background: #f9f9f9;
+      border-top: 1px solid #ddd;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; max-height: 0; }
+      to { opacity: 1; max-height: 500px; }
+    }
+
+    .jawaban p {
+      margin: 0;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    /* Responsivitas */
+    @media (max-width: 768px) {
+      h2 {
+        font-size: 2rem;
+      }
+      .pertanyaan {
+        padding: 15px;
+        font-size: 0.9rem;
+      }
+      .jawaban {
+        padding: 15px;
+      }
+    }
+
+    /* Tambahan elemen untuk menarik */
+    .intro {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+
+    .contact-link {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .contact-link a {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-link a:hover {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <h2><i class="fas fa-question-circle"></i> FAQ - Toko Komputer Sejahtera</h2>
+  <p class="intro">Temukan jawaban atas pertanyaan umum tentang produk, layanan, dan pengalaman berbelanja di toko kami. Klik pertanyaan untuk melihat detailnya!</p>
+
+  <div class="faq-container">
+    <!-- FAQ 1 -->
+    <div class="faq">
+      <div class="pertanyaan" onclick="tampilJawaban(1)">
+        <span><i class="fas fa-shield-alt"></i> 1. Apakah semua produk bergaransi?</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="jawaban" id="jawaban1">
+        <p>Ya, semua produk memiliki garansi resmi antara 1 hingga 3 tahun, tergantung jenis produknya. Kami berkomitmen untuk memberikan produk berkualitas tinggi dengan dukungan purna jual yang andal.</p>
+      </div>
+    </div>
+
+    <!-- FAQ 2 -->
+    <div class="faq">
+      <div class="pertanyaan" onclick="tampilJawaban(2)">
+        <span><i class="fas fa-shopping-cart"></i> 2. Apakah Toko Komputer Sejahtera menerima pembelian online?</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="jawaban" id="jawaban2">
+        <p>Ya, kami menerima pembelian secara online melalui website resmi dan marketplace terpercaya. Nikmati kemudahan berbelanja dari rumah dengan pengiriman cepat dan aman!</p>
+      </div>
+    </div>
+
+    <!-- FAQ 3 -->
+    <div class="faq">
+      <div class="pertanyaan" onclick="tampilJawaban(3)">
+        <span><i class="fas fa-tools"></i> 3. Apakah tersedia layanan servis laptop?</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="jawaban" id="jawaban3">
+        <p>Tentu! Kami melayani servis laptop dan komputer, seperti ganti RAM, SSD, dan instalasi software. Tim teknisi berpengalaman kami siap membantu Anda dengan solusi terbaik.</p>
+      </div>
+    </div>
+
+    <!-- FAQ Tambahan untuk lebih menarik -->
+    <div class="faq">
+      <div class="pertanyaan" onclick="tampilJawaban(4)">
+        <span><i class="fas fa-truck"></i> 4. Bagaimana proses pengiriman produk?</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="jawaban" id="jawaban4">
+        <p>Kami bekerja sama dengan jasa pengiriman terpercaya untuk memastikan produk Anda tiba dengan aman. Pengiriman dilakukan dalam 1-3 hari kerja, dengan tracking nomor untuk memantau status.</p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="pertanyaan" onclick="tampilJawaban(5)">
+        <span><i class="fas fa-credit-card"></i> 5. Metode pembayaran apa yang tersedia?</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="jawaban" id="jawaban5">
+        <p>Kami menerima berbagai metode pembayaran: transfer bank, e-wallet (GoPay, OVO, Dana), kartu kredit, dan COD (Cash on Delivery) untuk kenyamanan Anda.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-link">
+    <p style="color: #fff; margin-bottom: 10px;">Masih ada pertanyaan? Jangan ragu untuk menghubungi kami!</p>
+    <a href="form-kontak.html"><i class="fas fa-envelope"></i> Hubungi Kami</a>
+  </div>
+
+  <script>
+    // Fungsi untuk menampilkan jawaban dengan animasi
+    function tampilJawaban(no) {
+      var jawaban = document.getElementById("jawaban" + no);
+      var pertanyaan = jawaban.previousElementSibling;
+
+      if (jawaban.style.display === "none" || jawaban.style.display === "") {
+        jawaban.style.display = "block";
+        pertanyaan.classList.add("aktif");
+      } else {
+        jawaban.style.display = "none";
+        pertanyaan.classList.remove("aktif");
+      }
+    }
+  </script>
+
+</body>
+</html>
